@@ -1,3 +1,2 @@
-# Shorof Studio V6
-Ekstrak semua file ke root repository GitHub, deploy Vercel preset Other tanpa build command.
-12 mode V5 dan arena lain dipertahankan. Avatar Zaid/Aisyah tersimpan lokal. Karakter SVG 2D dengan kostum warna, ikon profesi, ekspresi dan animasi CSS; bukan model 3D. Kamera membutuhkan HTTPS, izin pengguna dan koneksi CDN MediaPipe. Tidak menggunakan mikrofon/audio. Bank soal V5 dipertahankan tanpa verifikasi ulang kitab.
+# SHOROF STUDIO V7 — 2D Avatar Collection
+Website statis berdasarkan V6. 16 avatar SVG 2D, 8 pilihan warna, 19 peran, penyimpanan lokal. 12 mode Shighat Match dan arena lama dipertahankan. Tidak ada audio/mikrofon. Kamera memerlukan HTTPS dan internet untuk CDN MediaPipe. Ekstrak ZIP dan unggah semua file ke root GitHub; Vercel preset Other, tanpa build command. Avatar adalah variasi ilustrasi SVG, bukan 16 desain independen. Mekanisme game dan bank soal V6 dipertahankan.

@@ -27,4 +27,15 @@ const oldFlip=flipSh;flipSh=function(i){if(sh.locked)return;let prior=sh.open[0]
 function arenaRole(){let h=location.hash;return h==='#sh5'||h==='#g8'?5:Math.min(18,11+Number(h.slice(2)||1))}
 const oldRender=render;render=function(g){oldRender(g);let el=$('board'+g.i);if(el)el.insertAdjacentHTML('afterbegin',npc(arenaRole(),g.n>=g.qs.length?'good':'idle',g.n>=g.qs.length?'Permainan selesai!':'Ayo selesaikan tantangan ini!',games.length===2?(g.i?'Aisyah':'Zaid'):avatar))};
 const oldFinish=finish;finish=function(g,ok){oldFinish(g,ok);react($('board'+g.i),arenaRole(),ok,games.length===2?(g.i?'Aisyah':'Zaid'):avatar)};
+ 
+const roster=['Zaid','Aisyah','Umar','Maryam','Hasan','Fatimah','Ali','Khadijah','Yusuf','Hafshah','Bilal','Salma','Hamzah','Nadia','Faris','Hana'];
+const palette=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43','#267b83','#a64e68','#657b39'];
+let outfit=0;try{outfit=Number(localStorage.getItem('shorof-outfit'))||0}catch{};
+const basePerson=person;
+person=function(role=0,mood='idle',who=avatar){let idx=Math.max(0,roster.indexOf(who)),girl=idx%2===1;let svg=basePerson(role,mood,girl?'Aisyah':'Zaid');let original=['#44866b','#416c9d','#bf7750','#8b78ad','#c68a43'][role%5];let color=palette[(idx+role+outfit)%palette.length];return svg.replaceAll(original,color).replaceAll('#f1c5a0',['#f1c5a0','#d9a47d','#b77e56','#edbc98'][Math.floor(idx/2)%4]).replaceAll('#e8b58e',['#e8b58e','#d9a47d','#b77e56','#edbc98'][Math.floor(idx/2)%4]).replace('aria-label="'+(girl?'Aisyah':'Zaid')+',','aria-label="'+who+',').replace('>'+ (girl?'A':'Z')+'</text>','>'+who[0]+'</text>');};
+function avatarStudio(){main.innerHTML=`<section class="hero"><small>KOLEKSI KARAKTER 2D</small><h1>Avatar Studio</h1><p>Pilih satu dari 16 karakter dan delapan warna kostum. Pilihan tersimpan di browser.</p></section><div class="panel"><h2>Warna kostum</h2><div class="swatches">${palette.map((c,i)=>`<button aria-label="Warna ${i+1}" class="${outfit===i?'chosen':''}" style="background:${c}" onclick="setOutfit(${i})">${outfit===i?'✓':''}</button>`).join('')}</div><h2>Karakter</h2><div class="avatar-grid">${roster.map(w=>`<button class="${avatar===w?'chosen':''}" onclick="pickAvatar('${w}')">${person(3,'idle',w)}<strong>${w}</strong>${avatar===w?'<small>Terpilih ✓</small>':''}</button>`).join('')}</div></div><a href="#">← Beranda</a>`}
+function setOutfit(i){outfit=i;try{localStorage.setItem('shorof-outfit',i)}catch{};avatarStudio()}
+function pickAvatar(w){avatar=w;try{localStorage.setItem('shorof-avatar',w)}catch{};avatarStudio()}
+const previousHome=home;home=function(){previousHome();let el=main.querySelector('.avatar-picker');if(el)el.innerHTML=`${person(3,'idle',avatar)}<div><strong>Halo, ${esc(avatar)}!</strong><p>16 avatar • 8 warna • 19 profesi</p><a href="#avatars">Buka Avatar Studio →</a></div>`;};
+const previousRoute=route;window.removeEventListener('hashchange',previousRoute);route=function(){if(location.hash==='#avatars'){epoch++;stopCamera();games=[];avatarStudio()}else previousRoute()};window.addEventListener('hashchange',route);$('menu').insertAdjacentHTML('beforeend','<a href="#avatars">☺ Avatar Studio</a>');
 route();
