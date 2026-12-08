@@ -1,3 +1,3 @@
-# Shorof Studio V5
-Website statis, tanpa build. Unggah semua file dalam ZIP ke root repositori GitHub. Di Vercel pilih Framework Preset Other, tanpa Build Command, output root (.).
-Enam mode utama dan enam bonus Shighat Match; arena lama dipertahankan. Bank soal lama berdasarkan kerangka materi, contoh tashrif tambahan menggunakan نصر dan فتح. Kamera opsional membutuhkan HTTPS, izin kamera, dan internet untuk CDN MediaPipe. Tidak ada fitur audio atau mikrofon. Mouse/touch selalu tersedia. Gesture memilih kartu dengan cubit-lepas, bukan simulasi fisika atau drag bebas. XP disimpan lokal.
+# Shorof Studio V6
+Ekstrak semua file ke root repository GitHub, deploy Vercel preset Other tanpa build command.
+12 mode V5 dan arena lain dipertahankan. Avatar Zaid/Aisyah tersimpan lokal. Karakter SVG 2D dengan kostum warna, ikon profesi, ekspresi dan animasi CSS; bukan model 3D. Kamera membutuhkan HTTPS, izin pengguna dan koneksi CDN MediaPipe. Tidak menggunakan mikrofon/audio. Bank soal V5 dipertahankan tanpa verifikasi ulang kitab.
