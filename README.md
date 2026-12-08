@@ -1,6 +1,7 @@
-# SHOROF STUDIO V7 — 2D Avatar Collection
-Website statis berdasarkan V6. 16 avatar SVG 2D, 8 pilihan warna, 19 peran, penyimpanan lokal. 12 mode Shighat Match dan arena lama dipertahankan. Tidak ada audio/mikrofon. Kamera memerlukan HTTPS dan internet untuk CDN MediaPipe. Ekstrak ZIP dan unggah semua file ke root GitHub; Vercel preset Other, tanpa build command. Avatar adalah variasi ilustrasi SVG, bukan 16 desain independen. Mekanisme game dan bank soal V6 dipertahankan.
+# SHOROF STUDIO V11 — Fishing & Express
 
-V9: Efek suara Fishing dibuat dengan Web Audio API. Tombol Sound ON/OFF menyimpan preferensi. Klik Mulai untuk mengaktifkan audio browser. Tidak ada mikrofon atau listening.
+Hanya dua permainan yang dapat diakses: Shighat Fishing dan Shighat Express. Avatar Studio tetap tersedia. Fishing mempertahankan 12 ikan, kategori materi, solo dan NPC. Express mempertahankan penyusunan enam bentuk tashrif. Efek suara, XP lokal, mouse/touch dan kamera MediaPipe tersedia. Tidak ada login atau multiplayer online.
 
-V10: kolam diperbesar, 12 ikan (ikan jawaban dan ikan hias), mode solo dan NPC tiga tingkat. NPC menggunakan timer per soal; jika ronde selesai sebelum timer, NPC tidak mendapat poin. Multiplayer online/login belum tersedia dan membutuhkan backend autentikasi serta sinkronisasi.
+Unggah seluruh isi ZIP ke root repository GitHub dan deploy Vercel sebagai Other tanpa build command. Kamera membutuhkan HTTPS dan akses CDN MediaPipe.
+
+Kode dan bank soal lama yang tidak digunakan oleh menu tetap ada untuk kompatibilitas; rute permainan lain dinonaktifkan.
